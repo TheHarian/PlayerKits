@@ -1,7 +1,7 @@
 package pk.ajneb97.configs;
 
 import org.bukkit.configuration.file.FileConfiguration;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.model.CommonConfig;
 import pk.ajneb97.managers.MessagesManager;
 
@@ -12,10 +12,10 @@ import java.nio.file.Paths;
 
 public class MessagesConfigManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private CommonConfig configFile;
 
-    public MessagesConfigManager(PlayerKits2 plugin){
+    public MessagesConfigManager(PlayerKits plugin){
         this.plugin = plugin;
         this.configFile = new CommonConfig("messages.yml",plugin,null, false);
         this.configFile.registerConfig();

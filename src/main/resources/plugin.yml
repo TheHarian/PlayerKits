@@ -1,11 +1,11 @@
-main: pk.ajneb97.PlayerKits2
+main: pk.ajneb97.PlayerKits
 version: ${project.version}
-name: PlayerKits2
+name: PlayerKits
 api-version: 1.13
 softdepend: [Vault,PlaceholderAPI]
 author: Ajneb97
 
 commands:
   kit:
-    description: Main command of PlayerKits2
+    description: Main command of PlayerKits
     aliases: [kits,playerkits]

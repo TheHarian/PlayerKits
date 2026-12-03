@@ -1,7 +1,7 @@
 package pk.ajneb97.configs;
 
 import org.bukkit.configuration.file.FileConfiguration;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.model.CommonConfig;
 import pk.ajneb97.managers.KitItemManager;
 import pk.ajneb97.model.inventory.ItemKitInventory;
@@ -13,11 +13,11 @@ import java.util.List;
 
 public class InventoryConfigManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private CommonConfig configFile;
 
 
-    public InventoryConfigManager(PlayerKits2 plugin){
+    public InventoryConfigManager(PlayerKits plugin){
         this.plugin = plugin;
         this.configFile = new CommonConfig("inventory.yml",plugin,null, false);
         this.configFile.registerConfig();

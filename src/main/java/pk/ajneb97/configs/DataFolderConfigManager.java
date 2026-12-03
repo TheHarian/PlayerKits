@@ -1,7 +1,7 @@
 package pk.ajneb97.configs;
 
 
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.model.CommonConfig;
 
 import java.io.File;
@@ -9,9 +9,9 @@ import java.util.ArrayList;
 
 public abstract class DataFolderConfigManager {
     protected String folderName;
-    protected PlayerKits2 plugin;
+    protected PlayerKits plugin;
 
-    public DataFolderConfigManager(PlayerKits2 plugin, String folderName){
+    public DataFolderConfigManager(PlayerKits plugin, String folderName){
         this.plugin = plugin;
         this.folderName = folderName;
     }

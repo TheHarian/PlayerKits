@@ -5,7 +5,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.utils.ServerVersion;
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
@@ -15,12 +15,12 @@ public class NMSManager {
 
     private Version version;
     private ServerVersion serverVersion;
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
 
-    public NMSManager(PlayerKits2 plugin){
+    public NMSManager(PlayerKits plugin){
         this.plugin = plugin;
         this.version = new Version();
-        this.serverVersion = PlayerKits2.serverVersion;
+        this.serverVersion = PlayerKits.serverVersion;
 
         if(serverVersionGreaterEqualThan(ServerVersion.v1_20_R4)){
             return;

@@ -7,7 +7,7 @@ import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.metadata.FixedMetadataValue;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.api.PlayerKitsAPI;
 import pk.ajneb97.libs.actionbar.ActionBarAPI;
 import pk.ajneb97.libs.titles.TitleAPI;
@@ -46,7 +46,7 @@ public class ActionUtils {
             volume = Integer.valueOf(sep[1]);
             pitch = Float.valueOf(sep[2]);
         }catch(Exception e ) {
-            Bukkit.getConsoleSender().sendMessage(PlayerKits2.prefix+
+            Bukkit.getConsoleSender().sendMessage(PlayerKits.prefix+
                     MessagesManager.getLegacyColoredMessage("&7Sound Name: &c"+sep[0]+" &7is not valid. Change it in the config!"));
             return;
         }
@@ -72,7 +72,7 @@ public class ActionUtils {
         }
     }
 
-    public static void actionbar(Player player, String actionLine, PlayerKits2 plugin){
+    public static void actionbar(Player player, String actionLine, PlayerKits plugin){
         String[] sep = actionLine.split(";");
         String text = sep[0];
         int duration = Integer.valueOf(sep[1]);
@@ -96,7 +96,7 @@ public class ActionUtils {
         TitleAPI.sendTitle(player,fadeIn,stay,fadeOut,title,subtitle);
     }
 
-    public static void firework(Player player,String actionLine,PlayerKits2 plugin){
+    public static void firework(Player player,String actionLine,PlayerKits plugin){
         ArrayList<Color> colors = new ArrayList<Color>();
         FireworkEffect.Type type = null;
         ArrayList<Color> fadeColors = new ArrayList<Color>();
@@ -127,7 +127,7 @@ public class ActionUtils {
 
         Location location = player.getLocation();
 
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         EntityType entityType = null;
         if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_20_R4)){
             entityType = EntityType.FIREWORK_ROCKET;

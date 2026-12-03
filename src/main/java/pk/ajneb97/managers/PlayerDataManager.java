@@ -3,7 +3,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.PlayersConfigManager;
 import pk.ajneb97.database.MySQLConnection;
 import pk.ajneb97.model.PlayerData;
@@ -18,11 +18,11 @@ import java.util.UUID;
 
 public class PlayerDataManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private Map<UUID, PlayerData> players;
     private Map<String,UUID> playerNames;
 
-    public PlayerDataManager(PlayerKits2 plugin){
+    public PlayerDataManager(PlayerKits plugin){
         this.plugin = plugin;
         this.players = new HashMap<>();
         this.playerNames = new HashMap<>();

@@ -4,7 +4,7 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitRequirements;
 import pk.ajneb97.model.internal.GiveKitInstructions;
@@ -18,9 +18,9 @@ import java.util.List;
 
 public class InventoryRequirementsManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private InventoryManager inventoryManager;
-    public InventoryRequirementsManager(PlayerKits2 plugin, InventoryManager inventoryManager){
+    public InventoryRequirementsManager(PlayerKits plugin, InventoryManager inventoryManager){
         this.plugin = plugin;
         this.inventoryManager = inventoryManager;
     }

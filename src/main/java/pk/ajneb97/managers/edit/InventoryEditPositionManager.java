@@ -8,7 +8,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.MainConfigManager;
 import pk.ajneb97.managers.*;
 import pk.ajneb97.model.Kit;
@@ -27,9 +27,9 @@ import java.util.List;
 
 public class InventoryEditPositionManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private InventoryEditManager inventoryEditManager;
-    public InventoryEditPositionManager(PlayerKits2 plugin, InventoryEditManager inventoryEditManager){
+    public InventoryEditPositionManager(PlayerKits plugin, InventoryEditManager inventoryEditManager){
         this.plugin = plugin;
         this.inventoryEditManager = inventoryEditManager;
     }
@@ -147,7 +147,7 @@ public class InventoryEditPositionManager {
             if(item == null || item.getType().equals(Material.AIR)){
                 //Update position
                 setPosition(inventoryPlayer,slot);
-                inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&aKit position updated."));
+                inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&aKit position updated."));
                 return;
             }
 
@@ -156,7 +156,7 @@ public class InventoryEditPositionManager {
                 openInventory(inventoryPlayer,openInventory);
                 return;
             }
-            inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&cThis position is occupied."));
+            inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&cThis position is occupied."));
         }
     }
 

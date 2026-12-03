@@ -8,7 +8,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.MainConfigManager;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitAction;
@@ -25,17 +25,17 @@ import java.util.List;
 
 public class KitsManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private ArrayList<Kit> kits;
-    public KitsManager(PlayerKits2 plugin){
+    public KitsManager(PlayerKits plugin){
         this.plugin = plugin;
     }
 
-    public PlayerKits2 getPlugin() {
+    public PlayerKits getPlugin() {
         return plugin;
     }
 
-    public void setPlugin(PlayerKits2 plugin) {
+    public void setPlugin(PlayerKits plugin) {
         this.plugin = plugin;
     }
 

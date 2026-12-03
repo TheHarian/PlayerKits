@@ -1,7 +1,7 @@
 package pk.ajneb97.configs;
 
 import org.bukkit.configuration.file.FileConfiguration;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.model.CommonConfig;
 import pk.ajneb97.managers.KitItemManager;
 import pk.ajneb97.model.Kit;
@@ -14,7 +14,7 @@ import java.util.List;
 
 public class KitsConfigManager extends DataFolderConfigManager{
 
-    public KitsConfigManager(PlayerKits2 plugin, String folderName){
+    public KitsConfigManager(PlayerKits plugin, String folderName){
         super(plugin, folderName);
     }
 
@@ -134,7 +134,7 @@ public class KitsConfigManager extends DataFolderConfigManager{
     }
 
     // mainPath must include a "." at the end
-    public static Kit getKitFromConfig(FileConfiguration config, PlayerKits2 plugin, String name, String mainPath){
+    public static Kit getKitFromConfig(FileConfiguration config, PlayerKits plugin, String name, String mainPath){
         KitItemManager kitItemManager = plugin.getKitItemManager();
         int cooldown = config.contains(mainPath+"cooldown") ? config.getInt(mainPath+"cooldown") : 0;
         boolean permissionRequired = config.contains(mainPath+"permission_required") ? config.getBoolean(mainPath+"permission_required") : false;

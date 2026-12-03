@@ -1,10 +1,10 @@
 package pk.ajneb97.configs;
 
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 
 public class ConfigsManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
 
     private KitsConfigManager kitsConfigManager;
     private MessagesConfigManager messagesConfigManager;
@@ -12,7 +12,7 @@ public class ConfigsManager {
     private PlayersConfigManager playersConfigManager;
     private InventoryConfigManager inventoryConfigManager;
 
-    public ConfigsManager(PlayerKits2 plugin){
+    public ConfigsManager(PlayerKits plugin){
         this.plugin = plugin;
         this.kitsConfigManager = new KitsConfigManager(plugin,"kits");
         this.messagesConfigManager = new MessagesConfigManager(plugin);

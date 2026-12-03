@@ -7,7 +7,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.KitItemManager;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.Kit;
@@ -20,9 +20,9 @@ import java.util.List;
 
 public class InventoryEditKitItemsManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private InventoryEditManager inventoryEditManager;
-    public InventoryEditKitItemsManager(PlayerKits2 plugin, InventoryEditManager inventoryEditManager){
+    public InventoryEditKitItemsManager(PlayerKits plugin, InventoryEditManager inventoryEditManager){
         this.plugin = plugin;
         this.inventoryEditManager = inventoryEditManager;
     }
@@ -84,9 +84,9 @@ public class InventoryEditKitItemsManager {
     }
 
     public void clickOffHand(InventoryPlayer inventoryPlayer, Inventory inv, ItemStack clickedItem, int clickedSlot){
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         if(!serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_9_R1)) {
-            inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&cOffhand only works on 1.9+."));
+            inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&cOffhand only works on 1.9+."));
             return;
         }
         String offhand = ItemUtils.getTagStringItem(plugin,clickedItem,"playerkits_offhand");
@@ -191,7 +191,7 @@ public class InventoryEditKitItemsManager {
                     inventoryEditManager.openInventory(inventoryPlayer);
                 }else if(slot == 53){
                     saveKitItems(inventoryPlayer);
-                    inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&aKit Items saved."));
+                    inventoryPlayer.getPlayer().sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&aKit Items saved."));
                 }
             }else if(clickType.isRightClick()){
                 event.setCancelled(true);

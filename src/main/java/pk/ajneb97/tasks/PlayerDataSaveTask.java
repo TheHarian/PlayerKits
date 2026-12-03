@@ -1,13 +1,13 @@
 package pk.ajneb97.tasks;
 
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 
 public class PlayerDataSaveTask {
 
-	private PlayerKits2 plugin;
+	private PlayerKits plugin;
 	private boolean end;
-	public PlayerDataSaveTask(PlayerKits2 plugin) {
+	public PlayerDataSaveTask(PlayerKits plugin) {
 		this.plugin = plugin;
 		this.end = false;
 	}

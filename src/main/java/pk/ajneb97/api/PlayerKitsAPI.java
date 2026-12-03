@@ -1,7 +1,7 @@
 package pk.ajneb97.api;
 
 import org.bukkit.entity.Player;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.managers.PlayerDataManager;
 import pk.ajneb97.model.Kit;
@@ -9,12 +9,12 @@ import pk.ajneb97.utils.PlayerUtils;
 
 public class PlayerKitsAPI {
 
-    private static PlayerKits2 plugin;
-    public PlayerKitsAPI(PlayerKits2 plugin){
+    private static PlayerKits plugin;
+    public PlayerKitsAPI(PlayerKits plugin){
         this.plugin = plugin;
     }
 
-    public static PlayerKits2 getPlugin() {
+    public static PlayerKits getPlugin() {
         return plugin;
     }
 

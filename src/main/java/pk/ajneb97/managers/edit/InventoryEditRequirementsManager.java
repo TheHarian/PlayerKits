@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitRequirements;
@@ -18,9 +18,9 @@ import java.util.List;
 
 public class InventoryEditRequirementsManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private InventoryEditManager inventoryEditManager;
-    public InventoryEditRequirementsManager(PlayerKits2 plugin, InventoryEditManager inventoryEditManager){
+    public InventoryEditRequirementsManager(PlayerKits plugin, InventoryEditManager inventoryEditManager){
         this.plugin = plugin;
         this.inventoryEditManager = inventoryEditManager;
     }
@@ -87,7 +87,7 @@ public class InventoryEditRequirementsManager {
 
     public void clickPrice(InventoryPlayer inventoryPlayer){
         Player player = inventoryPlayer.getPlayer();
-        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&7Write the new price of the kit."));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&7Write the new price of the kit."));
 
         player.closeInventory();
         inventoryPlayer.setInventoryName("edit_chat_price");
@@ -112,7 +112,7 @@ public class InventoryEditRequirementsManager {
                 return;
             }
         }catch(Exception e){}
-        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&cYou must use a valid number."));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&cYou must use a valid number."));
     }
 
     public void clickInventory(InventoryPlayer inventoryPlayer, ItemStack item, int slot, ClickType clickType) {

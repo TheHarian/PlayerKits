@@ -3,7 +3,7 @@ package pk.ajneb97.managers;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.KitsConfigManager;
 import pk.ajneb97.configs.PlayersConfigManager;
 import pk.ajneb97.model.*;
@@ -17,8 +17,8 @@ import java.util.UUID;
 
 public class MigrationManager {
 
-    private PlayerKits2 plugin;
-    public MigrationManager(PlayerKits2 plugin){
+    private PlayerKits plugin;
+    public MigrationManager(PlayerKits plugin){
         this.plugin = plugin;
     }
 
@@ -29,7 +29,7 @@ public class MigrationManager {
                 migrateKits(sender);
                 migratePlayers(sender);
 
-                sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &aMigration completed."));
+                sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &aMigration completed."));
             }
         }.runTaskAsynchronously(plugin);
     }
@@ -38,7 +38,7 @@ public class MigrationManager {
         File bStatsFolder = new File(plugin.getDataFolder().getParentFile(), "PlayerKits");
         File configFile = new File(bStatsFolder, "kits.yml");
         if(!configFile.exists()){
-            sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &cPlayerKits1 kits.yml file not found."));
+            sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &cPlayerKits1 kits.yml file not found."));
             return;
         }
 
@@ -99,15 +99,15 @@ public class MigrationManager {
 
                     kitsConfigManager.saveConfig(kit);
 
-                    sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &aKit &7"+kitName+" &amigrated."));
+                    sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &aKit &7"+kitName+" &amigrated."));
                 }catch(Exception e){
-                    sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &cError while trying to migrate kit &7"+kitName+"&c, check console."));
+                    sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &cError while trying to migrate kit &7"+kitName+"&c, check console."));
                     e.printStackTrace();
                 }
 
             }
         }else{
-            sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &cNo kits found."));
+            sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &cNo kits found."));
             return;
         }
 
@@ -119,7 +119,7 @@ public class MigrationManager {
         File bStatsFolder = new File(plugin.getDataFolder().getParentFile(), "PlayerKits");
         File configFile = new File(bStatsFolder, "players.yml");
         if(!configFile.exists()){
-            sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &cPlayerKits1 players.yml file not found."));
+            sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &cPlayerKits1 players.yml file not found."));
             return;
         }
 
@@ -146,9 +146,9 @@ public class MigrationManager {
 
                     playersConfigManager.saveConfig(playerData);
 
-                    sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &aPlayer &7"+name+" &amigrated."));
+                    sender.sendMessage(PlayerKits.prefix+MessagesManager.getLegacyColoredMessage(" &aPlayer &7"+name+" &amigrated."));
                 } catch (Exception e) {
-                    sender.sendMessage(PlayerKits2.prefix + MessagesManager.getLegacyColoredMessage(" &cError while trying to migrate player data with uuid &7" + uuid + "&c, check console."));
+                    sender.sendMessage(PlayerKits.prefix + MessagesManager.getLegacyColoredMessage(" &cError while trying to migrate player data with uuid &7" + uuid + "&c, check console."));
                     e.printStackTrace();
                 }
             }

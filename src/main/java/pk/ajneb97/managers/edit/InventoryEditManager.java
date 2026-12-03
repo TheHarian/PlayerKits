@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitAction;
@@ -21,14 +21,14 @@ import java.util.List;
 
 public class InventoryEditManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private ArrayList<InventoryPlayer> players;
     private InventoryEditActionsManager inventoryEditActionsManager;
     private InventoryEditDisplayManager inventoryEditDisplayManager;
     private InventoryEditKitItemsManager inventoryEditKitItemsManager;
     private InventoryEditPositionManager inventoryEditPositionManager;
     private InventoryEditRequirementsManager inventoryEditRequirementsManager;
-    public InventoryEditManager(PlayerKits2 plugin){
+    public InventoryEditManager(PlayerKits plugin){
         this.plugin = plugin;
         this.players = new ArrayList<>();
         this.inventoryEditActionsManager = new InventoryEditActionsManager(plugin,this);
@@ -319,7 +319,7 @@ public class InventoryEditManager {
 
     public void clickCooldown(InventoryPlayer inventoryPlayer){
         Player player = inventoryPlayer.getPlayer();
-        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&7Write the new cooldown of the kit (in seconds)."));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&7Write the new cooldown of the kit (in seconds)."));
 
         player.closeInventory();
         inventoryPlayer.setInventoryName("edit_chat_cooldown");
@@ -339,7 +339,7 @@ public class InventoryEditManager {
                 return;
             }
         }catch(Exception e){}
-        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&cYou must use a valid number."));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&cYou must use a valid number."));
     }
 
     public void clickInventory(InventoryPlayer inventoryPlayer, ItemStack item, int slot, ClickType clickType) {

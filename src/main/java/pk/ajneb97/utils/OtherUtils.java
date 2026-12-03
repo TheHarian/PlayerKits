@@ -3,7 +3,7 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.entity.Player;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.api.PlayerKitsAPI;
 import pk.ajneb97.managers.MessagesManager;
 
@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class OtherUtils {
 
     public static boolean isNew() {
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_16_R1)){
             return true;
         }
@@ -20,7 +20,7 @@ public class OtherUtils {
     }
 
     public static boolean isLegacy() {
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_13_R1)) {
             return false;
         }
@@ -29,7 +29,7 @@ public class OtherUtils {
 
     // 1.20+
     public static boolean isTrimNew() {
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_20_R1)) {
             return true;
         }else {
@@ -82,7 +82,7 @@ public class OtherUtils {
         return null;
     }
 
-    public static String replaceGlobalVariables(String text, Player player, PlayerKits2 plugin) {
+    public static String replaceGlobalVariables(String text, Player player, PlayerKits plugin) {
         if(player == null){
             return text;
         }

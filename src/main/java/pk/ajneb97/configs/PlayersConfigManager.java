@@ -2,7 +2,7 @@ package pk.ajneb97.configs;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.model.CommonConfig;
 import pk.ajneb97.model.PlayerData;
 import pk.ajneb97.model.PlayerDataKit;
@@ -15,7 +15,7 @@ import java.util.UUID;
 
 public class PlayersConfigManager extends DataFolderConfigManager{
 
-    public PlayersConfigManager(PlayerKits2 plugin, String folderName){
+    public PlayersConfigManager(PlayerKits plugin, String folderName){
         super(plugin, folderName);
     }
 

@@ -2,7 +2,7 @@ package pk.ajneb97.model.item;
 
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.utils.ItemUtils;
 
 import java.util.ArrayList;
@@ -275,7 +275,7 @@ public class KitItem{
         this.previewSlot = previewSlot;
     }
 
-    public void removeOffHandFromEditInventory(PlayerKits2 plugin){
+    public void removeOffHandFromEditInventory(PlayerKits plugin){
         //Assumes that has the lore and the nbt
         if(originalItem != null){
             ItemMeta meta = originalItem.getItemMeta();

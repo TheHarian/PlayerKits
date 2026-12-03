@@ -4,7 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.PlayerData;
 import pk.ajneb97.model.PlayerDataKit;
@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MySQLConnection {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private HikariConnection connection;
     private final Queue<Runnable> writeQueue = new ConcurrentLinkedQueue<>();
     private final Object writeLock = new Object();
@@ -29,7 +29,7 @@ public class MySQLConnection {
     private BukkitTask writeTask;
     private boolean shuttingDown;
 
-    public MySQLConnection(PlayerKits2 plugin){
+    public MySQLConnection(PlayerKits plugin){
         this.plugin = plugin;
     }
 

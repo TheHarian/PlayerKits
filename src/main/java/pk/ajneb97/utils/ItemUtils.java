@@ -37,7 +37,7 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.chat.ComponentSerializer;
 import org.bukkit.profile.PlayerProfile;
 import org.bukkit.profile.PlayerTextures;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.model.item.*;
 
 public class ItemUtils {
@@ -61,26 +61,26 @@ public class ItemUtils {
 		return stack;
 	}
 	
-	public static ItemStack setTagStringItem(PlayerKits2 plugin, ItemStack item, String key, String value) {
+	public static ItemStack setTagStringItem(PlayerKits plugin, ItemStack item, String key, String value) {
 		return plugin.getNmsManager().setTagStringItem(item,key,value);
 	}
 	
-	public static String getTagStringItem(PlayerKits2 plugin, ItemStack item, String key) {
+	public static String getTagStringItem(PlayerKits plugin, ItemStack item, String key) {
 		if(item == null || item.getType().equals(Material.AIR)){
 			return null;
 		}
 		return plugin.getNmsManager().getTagStringItem(item,key);
 	}
 
-	public static ItemStack removeTagItem(PlayerKits2 plugin, ItemStack item, String key) {
+	public static ItemStack removeTagItem(PlayerKits plugin, ItemStack item, String key) {
 		return plugin.getNmsManager().removeTagItem(item,key);
 	}
 	
-	public static List<String> getNBT(PlayerKits2 plugin, ItemStack item){
+	public static List<String> getNBT(PlayerKits plugin, ItemStack item){
 		return plugin.getNmsManager().getNBT(item);
 	}
 	
-	public static ItemStack setNBT(PlayerKits2 plugin, ItemStack item, List<String> nbtList){
+	public static ItemStack setNBT(PlayerKits plugin, ItemStack item, List<String> nbtList){
 		return plugin.getNmsManager().setNBT(item,nbtList);
 	}
 	
@@ -96,7 +96,7 @@ public class ItemUtils {
 		}
 		
 		SkullMeta skullMeta = (SkullMeta) item.getItemMeta();
-		ServerVersion serverVersion = PlayerKits2.serverVersion;
+		ServerVersion serverVersion = PlayerKits.serverVersion;
 		if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R1)){
 			PlayerProfile profile = skullMeta.getOwnerProfile();
 			if(profile != null){
@@ -179,7 +179,7 @@ public class ItemUtils {
         }
 
 		if(texture != null){
-			ServerVersion serverVersion = PlayerKits2.serverVersion;
+			ServerVersion serverVersion = PlayerKits.serverVersion;
 			if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_20_R2)){
 				UUID uuid = id != null ? UUID.fromString(id) : UUID.randomUUID();
 				PlayerProfile profile = Bukkit.createPlayerProfile(uuid,"playerkits");
@@ -249,7 +249,7 @@ public class ItemUtils {
 				potionEffectsList.add(type+";"+amplifier+";"+duration);
 			}
 		}
-		ServerVersion serverVersion = PlayerKits2.serverVersion;
+		ServerVersion serverVersion = PlayerKits.serverVersion;
 		if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_9_R1)) {
 			if(meta.hasColor()) {
 				potionColor = meta.getColor().asRGB();
@@ -299,7 +299,7 @@ public class ItemUtils {
 			}
 		}
 
-		ServerVersion serverVersion = PlayerKits2.serverVersion;
+		ServerVersion serverVersion = PlayerKits.serverVersion;
 		if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_9_R1)) {
 			int color = potionData.getPotionColor();
 			if(color != 0) {
@@ -520,12 +520,12 @@ public class ItemUtils {
 				.withColor(colorsList).withFade(fadeColorsList).build();
 	}
 	
-	public static List<String> getAttributes(PlayerKits2 plugin, ItemStack item){
+	public static List<String> getAttributes(PlayerKits plugin, ItemStack item){
 		if(OtherUtils.isLegacy()) {
 			return plugin.getNmsManager().getAttributes(item);
 		}else {
 			//1.13+
-			ServerVersion serverVersion = PlayerKits2.serverVersion;
+			ServerVersion serverVersion = PlayerKits.serverVersion;
 			boolean newSystem = serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R1);
 
 			ItemMeta meta = item.getItemMeta();
@@ -559,7 +559,7 @@ public class ItemUtils {
 		return null;
 	}
 	
-	public static ItemStack setAttributes(PlayerKits2 plugin, ItemStack item, List<String> attributes) {
+	public static ItemStack setAttributes(PlayerKits plugin, ItemStack item, List<String> attributes) {
 		if(attributes == null) {
 			return item;
 		}
@@ -568,7 +568,7 @@ public class ItemUtils {
 			return plugin.getNmsManager().setAttributes(item,attributes);
 		}else {
 			//1.13+
-			ServerVersion serverVersion = PlayerKits2.serverVersion;
+			ServerVersion serverVersion = PlayerKits.serverVersion;
 			boolean newSystem = serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R1);
 
 			try{
@@ -617,10 +617,10 @@ public class ItemUtils {
 	}
 
 	// 1.21+ only
-	public static void addDummyAttribute(ItemMeta meta,PlayerKits2 plugin){
+	public static void addDummyAttribute(ItemMeta meta,PlayerKits plugin){
 		try{
 			AttributeModifier modifier = new AttributeModifier(new NamespacedKey(plugin,"dummy_attribute"),0,AttributeModifier.Operation.ADD_NUMBER,EquipmentSlotGroup.FEET);
-			ServerVersion serverVersion = PlayerKits2.serverVersion;
+			ServerVersion serverVersion = PlayerKits.serverVersion;
 			if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R2)){
 				meta.addAttributeModifier(Attribute.GRAVITY, modifier);
 			}else{

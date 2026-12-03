@@ -12,7 +12,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.meta.ItemMeta;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.InventoryRequirementsManager;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.internal.KitVariable;
@@ -74,7 +74,7 @@ public class MiniMessageUtils {
         meta.displayName(MiniMessage.miniMessage().deserialize(name).decoration(TextDecoration.ITALIC, false));
     }
 
-    public static void setItemLore(ItemMeta meta, List<String> lore, Player player, PlayerKits2 plugin){
+    public static void setItemLore(ItemMeta meta, List<String> lore, Player player, PlayerKits plugin){
         List<Component> loreComponent = new ArrayList<>();
         for(int i=0;i<lore.size();i++) {
             String line = OtherUtils.replaceGlobalVariables(lore.get(i),player,plugin);

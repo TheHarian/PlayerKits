@@ -4,7 +4,7 @@ import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.*;
 import pk.ajneb97.model.inventory.InventoryPlayer;
 import pk.ajneb97.utils.InventoryUtils;
@@ -14,8 +14,8 @@ import java.util.ArrayList;
 
 public class InventoryUpdateTaskManager {
 
-    private PlayerKits2 plugin;
-    public InventoryUpdateTaskManager(PlayerKits2 plugin){
+    private PlayerKits plugin;
+    public InventoryUpdateTaskManager(PlayerKits plugin){
         this.plugin = plugin;
     }
 

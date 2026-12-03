@@ -11,7 +11,7 @@ import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.internal.KitVariable;
 import pk.ajneb97.model.item.*;
@@ -25,8 +25,8 @@ import java.util.stream.Collectors;
 
 public class KitItemManager {
 
-    private PlayerKits2 plugin;
-    public KitItemManager(PlayerKits2 plugin){
+    private PlayerKits plugin;
+    public KitItemManager(PlayerKits plugin){
         this.plugin = plugin;
     }
 
@@ -42,7 +42,7 @@ public class KitItemManager {
             kitItem.setDurability(item.getDurability());
         }
 
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         boolean useMiniMessage = plugin.getConfigsManager().getMainConfigManager().isUseMiniMessage();
         boolean isPaper = plugin.getDependencyManager().isPaper();
 
@@ -258,7 +258,7 @@ public class KitItemManager {
             meta.setCustomModelData(customModelData);
         }
 
-        ServerVersion serverVersion = PlayerKits2.serverVersion;
+        ServerVersion serverVersion = PlayerKits.serverVersion;
         if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R3)){
             KitItemCustomModelComponentData kitItemCustomModelComponentData = kitItem.getCustomModelComponentData();
             if(kitItemCustomModelComponentData != null){

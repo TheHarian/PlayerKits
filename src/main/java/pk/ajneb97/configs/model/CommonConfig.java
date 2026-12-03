@@ -3,7 +3,7 @@ package pk.ajneb97.configs.model;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,12 +14,12 @@ public class CommonConfig {
     private FileConfiguration fileConfiguration = null;
     private File file = null;
     private String route;
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private String folderName;
     private boolean newFile;
     private boolean isFirstTime;
 
-    public CommonConfig(String fileName, PlayerKits2 plugin, String folderName, boolean newFile){
+    public CommonConfig(String fileName, PlayerKits plugin, String folderName, boolean newFile){
         this.fileName = fileName;
         this.plugin = plugin;
         this.newFile = newFile;

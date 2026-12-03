@@ -2,14 +2,14 @@ package pk.ajneb97.api;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 
 public class ExpansionPlayerKits extends PlaceholderExpansion {
 
     // We get an instance of the plugin later.
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
 
-    public ExpansionPlayerKits(PlayerKits2 plugin) {
+    public ExpansionPlayerKits(PlayerKits plugin) {
     	this.plugin = plugin;
     }
 

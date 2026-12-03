@@ -12,7 +12,6 @@ import pk.ajneb97.listeners.InventoryEditListener;
 import pk.ajneb97.listeners.OtherListener;
 import pk.ajneb97.listeners.PlayerListener;
 import pk.ajneb97.managers.*;
-import pk.ajneb97.managers.dependencies.Metrics;
 import pk.ajneb97.managers.edit.InventoryEditManager;
 import pk.ajneb97.model.internal.UpdateCheckerResult;
 import pk.ajneb97.tasks.InventoryUpdateTaskManager;
@@ -20,7 +19,7 @@ import pk.ajneb97.tasks.PlayerDataSaveTask;
 import pk.ajneb97.versions.NMSManager;
 import pk.ajneb97.utils.ServerVersion;
 
-public class PlayerKits2 extends JavaPlugin {
+public class PlayerKits extends JavaPlugin {
 
     public String version = getDescription().getVersion();
     public static String prefix;
@@ -76,7 +75,6 @@ public class PlayerKits2 extends JavaPlugin {
         if(getServer().getPluginManager().getPlugin("PlaceholderAPI") != null){
             new ExpansionPlayerKits(this).register();
         }
-        Metrics metrics = new Metrics(this,19795);
 
         this.verifyManager = new VerifyManager(this);
         this.verifyManager.verify();
@@ -118,7 +116,7 @@ public class PlayerKits2 extends JavaPlugin {
     }
 
     public void setPrefix(){
-        prefix = MessagesManager.getLegacyColoredMessage("&8[&bPlayerKits&a²&8] ");
+        prefix = MessagesManager.getLegacyColoredMessage("&8[&bPlayerKits&8] ");
     }
 
     public void setVersion(){

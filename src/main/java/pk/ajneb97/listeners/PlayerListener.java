@@ -8,7 +8,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.InventoryManager;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.inventory.InventoryPlayer;
@@ -16,8 +16,8 @@ import pk.ajneb97.utils.InventoryUtils;
 
 public class PlayerListener implements Listener {
 
-    private PlayerKits2 plugin;
-    public PlayerListener(PlayerKits2 plugin){
+    private PlayerKits plugin;
+    public PlayerListener(PlayerKits plugin){
         this.plugin = plugin;
     }
 

@@ -7,7 +7,7 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.MainConfigManager;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitAction;
@@ -27,11 +27,11 @@ import java.util.List;
 
 public class InventoryManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private ArrayList<KitInventory> inventories;
     private ArrayList<InventoryPlayer> players;
     private InventoryRequirementsManager inventoryRequirementsManager;
-    public InventoryManager(PlayerKits2 plugin){
+    public InventoryManager(PlayerKits plugin){
         this.plugin = plugin;
         this.players = new ArrayList<>();
         this.inventoryRequirementsManager = new InventoryRequirementsManager(plugin,this);

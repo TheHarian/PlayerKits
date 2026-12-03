@@ -1,7 +1,7 @@
 package pk.ajneb97.configs;
 
 import org.bukkit.configuration.file.FileConfiguration;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.configs.model.CommonConfig;
 import pk.ajneb97.model.Kit;
 
@@ -12,7 +12,7 @@ import java.nio.file.Paths;
 
 public class MainConfigManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private CommonConfig configFile;
 
     //Options
@@ -28,7 +28,7 @@ public class MainConfigManager {
     private boolean updateNotify;
     private boolean useMiniMessage;
 
-    public MainConfigManager(PlayerKits2 plugin){
+    public MainConfigManager(PlayerKits plugin){
         this.plugin = plugin;
         this.configFile = new CommonConfig("config.yml",plugin,null, false);
         this.configFile.registerConfig();

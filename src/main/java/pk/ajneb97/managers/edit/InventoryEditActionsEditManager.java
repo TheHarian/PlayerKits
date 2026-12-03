@@ -7,7 +7,7 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.MessagesManager;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitAction;
@@ -20,10 +20,10 @@ import java.util.List;
 
 public class InventoryEditActionsEditManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private InventoryEditActionsManager inventoryEditActionsManager;
 
-    public InventoryEditActionsEditManager(PlayerKits2 plugin, InventoryEditActionsManager inventoryEditActionsManager) {
+    public InventoryEditActionsEditManager(PlayerKits plugin, InventoryEditActionsManager inventoryEditActionsManager) {
         this.plugin = plugin;
         this.inventoryEditActionsManager = inventoryEditActionsManager;
     }
@@ -143,8 +143,8 @@ public class InventoryEditActionsEditManager {
 
     public void clickEditAction(InventoryPlayer inventoryPlayer){
         Player player = inventoryPlayer.getPlayer();
-        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&7Write the new action to set."));
-        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits2.prefix+"&fCheck all actions on the wiki: &bhttps://ajneb97.gitbook.io/playerkits-2/actions"));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&7Write the new action to set."));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage(PlayerKits.prefix+"&fCheck all actions on the wiki: &bhttps://ajneb97.gitbook.io/playerkits-2/actions"));
 
         player.closeInventory();
         inventoryPlayer.setInventoryName("edit_chat_action_slot_" + getType(inventoryPlayer) + "_" + getActionSlot(inventoryPlayer));

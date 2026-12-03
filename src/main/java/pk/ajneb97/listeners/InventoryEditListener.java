@@ -10,15 +10,15 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.managers.edit.InventoryEditManager;
 import pk.ajneb97.model.inventory.InventoryPlayer;
 import pk.ajneb97.utils.InventoryUtils;
 
 public class InventoryEditListener implements Listener {
 
-    private PlayerKits2 plugin;
-    public InventoryEditListener(PlayerKits2 plugin){
+    private PlayerKits plugin;
+    public InventoryEditListener(PlayerKits plugin){
         this.plugin = plugin;
     }
     @EventHandler

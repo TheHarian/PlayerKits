@@ -1,7 +1,7 @@
 package pk.ajneb97.managers;
 
 import org.bukkit.entity.Player;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.model.Kit;
 import pk.ajneb97.model.KitAction;
 import pk.ajneb97.model.inventory.InventoryPlayer;
@@ -15,17 +15,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VerifyManager {
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
     private ArrayList<PKBaseError> errors;
     private boolean criticalErrors;
-    public VerifyManager(PlayerKits2 plugin) {
+    public VerifyManager(PlayerKits plugin) {
         this.plugin = plugin;
         this.errors = new ArrayList<PKBaseError>();
         this.criticalErrors = false;
     }
 
     public void sendVerification(Player player) {
-        player.sendMessage(MessagesManager.getLegacyColoredMessage("&f&l- - - - - - - - &b&lPLAYERKITS 2 VERIFY &f&l- - - - - - - -"));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage("&f&l- - - - - - - - &b&lPLAYERKITS VERIFY &f&l- - - - - - - -"));
         player.sendMessage(MessagesManager.getLegacyColoredMessage(""));
         if(errors.isEmpty()) {
             player.sendMessage(MessagesManager.getLegacyColoredMessage("&aThere are no errors in the plugin ;)"));
@@ -36,7 +36,7 @@ public class VerifyManager {
             }
         }
         player.sendMessage(MessagesManager.getLegacyColoredMessage(""));
-        player.sendMessage(MessagesManager.getLegacyColoredMessage("&f&l- - - - - - - - &b&lPLAYERKITS 2 VERIFY &f&l- - - - - - - -"));
+        player.sendMessage(MessagesManager.getLegacyColoredMessage("&f&l- - - - - - - - &b&lPLAYERKITS VERIFY &f&l- - - - - - - -"));
     }
 
     public void verify() {

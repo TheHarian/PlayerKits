@@ -1,4 +1,4 @@
-prefix: "&8[&bPlayerKits&a²&8] "
+prefix: "&8[&bPlayerKits&8] "
 kitDoesNotExists: "&cThe kit &7%kit% &cdoesn't exists."
 kitNoPermissions: "&cYou don't have permissions to claim this kit."
 noSpaceError: "&cYou don't have enough space in your inventory."

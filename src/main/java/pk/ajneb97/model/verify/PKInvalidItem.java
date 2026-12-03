@@ -1,7 +1,7 @@
 package pk.ajneb97.model.verify;
 
 import org.bukkit.entity.Player;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 import pk.ajneb97.api.PlayerKitsAPI;
 import pk.ajneb97.utils.JSONMessage;
 import pk.ajneb97.utils.JSONMessageAdventure;

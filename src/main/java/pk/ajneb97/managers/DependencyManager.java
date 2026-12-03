@@ -3,17 +3,17 @@ package pk.ajneb97.managers;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
-import pk.ajneb97.PlayerKits2;
+import pk.ajneb97.PlayerKits;
 
 public class DependencyManager {
 
-    private PlayerKits2 plugin;
+    private PlayerKits plugin;
 
     private boolean isPlaceholderAPI;
     private Economy vaultEconomy;
     private boolean isPaper;
 
-    public DependencyManager(PlayerKits2 plugin){
+    public DependencyManager(PlayerKits plugin){
         this.plugin = plugin;
 
         if(Bukkit.getServer().getPluginManager().getPlugin("PlaceholderAPI") != null){
